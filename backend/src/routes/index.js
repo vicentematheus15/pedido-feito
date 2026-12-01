@@ -1,5 +1,10 @@
 import { Router } from 'express';
+import { autenticar } from '../middlewares/autenticacao.js';
 import { rotasAuth } from './auth.routes.js';
+import { rotasMesas } from './mesas.routes.js';
+import { rotasCardapio } from './cardapio.routes.js';
+import { rotasContas } from './contas.routes.js';
+import { rotasPedidos } from './pedidos.routes.js';
 
 export const rotas = Router();
 
@@ -8,4 +13,12 @@ rotas.get('/saude', (req, res) => {
   res.json({ status: 'ok', horario: new Date().toISOString() });
 });
 
+// Rotas públicas
 rotas.use('/auth', rotasAuth);
+
+// Daqui para baixo, todas as rotas exigem login
+rotas.use(autenticar);
+rotas.use('/mesas', rotasMesas);
+rotas.use('/contas', rotasContas);
+rotas.use('/pedidos', rotasPedidos);
+rotas.use('/', rotasCardapio);

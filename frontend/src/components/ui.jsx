@@ -80,6 +80,26 @@ export function Selecao({ rotulo, className, id, children, ...props }) {
   );
 }
 
+// Chave liga/desliga
+export function Interruptor({ ligado, aoMudar, rotulo, desabilitado }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={ligado}
+      aria-label={rotulo}
+      title={rotulo}
+      disabled={desabilitado}
+      onClick={() => aoMudar(!ligado)}
+      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
+        ligado ? 'bg-emerald-500' : 'bg-stone-300'
+      }`}
+    >
+      <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${ligado ? 'translate-x-5.5' : 'translate-x-0.5'}`} />
+    </button>
+  );
+}
+
 export function Cartao({ className, children, ...props }) {
   return (
     <div className={juntar('rounded-xl border border-stone-200 bg-white shadow-sm', className)} {...props}>

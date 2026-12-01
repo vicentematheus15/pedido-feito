@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, Minus, Plus, Search, Send, ShoppingBag, Trash2, UtensilsCrossed } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { useDados } from '../../hooks/useDados.js';
+import { useAoVivo } from '../../hooks/useAoVivo.js';
 import { useAviso } from '../../contexts/AvisoContext.jsx';
 import { Botao, Carregando, EstadoVazio, Modal } from '../../components/ui.jsx';
 import { moeda } from '../../utils/formatar.js';
@@ -76,7 +77,10 @@ export default function NovoPedido() {
   const navegar = useNavigate();
   const aviso = useAviso();
   const { dados: conta, carregando: carregandoConta, erro: erroConta } = useDados(`/contas/${id}`);
-  const { dados: cardapio, carregando: carregandoCardapio } = useDados('/cardapio?disponiveis=1');
+  const { dados: cardapio, carregando: carregandoCardapio, recarregar: recarregarCardapio } = useDados('/cardapio?disponiveis=1');
+
+  // Se a gerência alterar o cardápio (ex.: item acabou), a lista se atualiza
+  useAoVivo(['cardapio:atualizado'], () => recarregarCardapio());
   const [busca, setBusca] = useState('');
   const [categoriaAtiva, setCategoriaAtiva] = useState('todas');
   const [itens, setItens] = useState([]);

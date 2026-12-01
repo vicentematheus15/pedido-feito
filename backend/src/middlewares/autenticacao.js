@@ -36,7 +36,8 @@ export async function autenticar(req, res, next) {
 }
 
 // Middleware: libera a rota só para os perfis informados.
-// O gerente tem acesso a todas as funções do sistema.
+// O gerente tem acesso a todas as funções do sistema, então
+// permitir() sem nenhum perfil significa "somente o gerente".
 export function permitir(...perfis) {
   return (req, res, next) => {
     const { perfil } = req.usuario;

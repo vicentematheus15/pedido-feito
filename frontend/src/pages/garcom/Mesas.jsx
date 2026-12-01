@@ -76,7 +76,7 @@ export default function Mesas() {
   useAgora(60000); // atualiza o "tempo de mesa" a cada minuto
 
   // Qualquer mudança em pedidos ou contas atualiza o mapa de mesas
-  useAoVivo(['pedido:criado', 'pedido:atualizado', 'conta:atualizada'], () => recarregar());
+  useAoVivo(['pedido:criado', 'pedido:atualizado', 'conta:atualizada', 'mesas:atualizadas'], () => recarregar());
   const [mesaParaAbrir, setMesaParaAbrir] = useState(null);
   const [nomeCliente, setNomeCliente] = useState('');
   const [abrindo, setAbrindo] = useState(false);

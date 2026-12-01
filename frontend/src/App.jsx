@@ -12,6 +12,9 @@ import NovoPedido from './pages/garcom/NovoPedido.jsx';
 import PainelCozinha from './pages/cozinha/PainelCozinha.jsx';
 import ContasCaixa from './pages/caixa/ContasCaixa.jsx';
 import FechamentoConta from './pages/caixa/FechamentoConta.jsx';
+import Cardapio from './pages/gerencia/Cardapio.jsx';
+import GerenciaMesas from './pages/gerencia/GerenciaMesas.jsx';
+import Usuarios from './pages/gerencia/Usuarios.jsx';
 
 // Atalho para proteger uma tela por perfil
 const Protegida = ({ perfis, children }) => <RotaProtegida perfis={perfis}>{children}</RotaProtegida>;
@@ -48,9 +51,9 @@ export default function App() {
             {/* Gerência */}
             <Route path="gerencia" element={<Protegida perfis={['gerente']}><EmBreve titulo="Painel" /></Protegida>} />
             <Route path="gerencia/pedidos" element={<Protegida perfis={['gerente']}><EmBreve titulo="Pedidos" /></Protegida>} />
-            <Route path="gerencia/cardapio" element={<Protegida perfis={['gerente']}><EmBreve titulo="Cardápio" /></Protegida>} />
-            <Route path="gerencia/mesas" element={<Protegida perfis={['gerente']}><EmBreve titulo="Mesas" /></Protegida>} />
-            <Route path="gerencia/usuarios" element={<Protegida perfis={['gerente']}><EmBreve titulo="Usuários" /></Protegida>} />
+            <Route path="gerencia/cardapio" element={<Protegida perfis={['gerente']}><Cardapio /></Protegida>} />
+            <Route path="gerencia/mesas" element={<Protegida perfis={['gerente']}><GerenciaMesas /></Protegida>} />
+            <Route path="gerencia/usuarios" element={<Protegida perfis={['gerente']}><Usuarios /></Protegida>} />
           </Route>
 
           <Route path="*" element={<NaoEncontrada />} />

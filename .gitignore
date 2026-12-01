@@ -1,0 +1,24 @@
+# Dependências (reinstaladas com "npm install")
+node_modules/
+
+# Variáveis de ambiente (cada máquina cria o seu a partir do .env.example)
+.env
+
+# Banco de dados SQLite (recriado automaticamente / com "npm run seed")
+*.sqlite
+*.sqlite-journal
+
+# Build do frontend
+dist/
+
+# Logs e arquivos do sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Pacotes gerados para envio
+*.zip
+
+# Enunciado da atividade (fica fora do repositório)
+DESCRICAO SA.pdf

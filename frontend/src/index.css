@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-stone-100 text-stone-800 antialiased;
+}
+
+/* Números alinhados (valores e horários) */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -3,6 +3,10 @@ import { sequelize } from '../database/conexao.js';
 import { Conta, Mesa, Pedido, ItemPedido, Produto, Usuario } from '../models/index.js';
 import { ErroApi } from '../utils/ErroApi.js';
 import { recalcularConta } from './contaService.js';
+import { emitirAtualizacao, notificarUsuario } from '../socket/index.js';
+
+// Dados mínimos enviados nos eventos de tempo real
+const resumoPedido = (pedido) => ({ id: pedido.id, contaId: pedido.contaId, status: pedido.status });
 
 // Dados que acompanham o pedido nas respostas (itens, garçom, mesa e cliente)
 export const INCLUIR_DETALHES_PEDIDO = [
@@ -77,6 +81,68 @@ export async function criarPedido(contaId, itens, usuario) {
     return novo;
   });
 
+  const completo = await buscarPedido(pedido.id);
+  emitirAtualizacao('pedido:criado', completo);
+  return completo;
+}
+
+// Pedidos que aparecem no painel da cozinha (do mais antigo para o mais novo)
+export async function listarPedidosCozinha() {
+  return Pedido.findAll({
+    where: { status: ['recebido', 'em_preparo', 'pronto'] },
+    include: INCLUIR_DETALHES_PEDIDO,
+    order: [
+      ['criadoEm', 'ASC'],
+      [{ model: ItemPedido, as: 'itens' }, 'id', 'ASC'],
+    ],
+  });
+}
+
+// Mudanças de etapa permitidas: destino -> de quais etapas e quem pode fazer.
+// (O gerente pode fazer qualquer uma.)
+const TRANSICOES = {
+  em_preparo: { de: ['recebido', 'pronto'], perfis: ['cozinha'] }, // "pronto -> em preparo" desfaz um engano
+  pronto: { de: ['em_preparo'], perfis: ['cozinha'] },
+  entregue: { de: ['pronto'], perfis: ['garcom'] },
+  recebido: { de: ['em_preparo'], perfis: ['cozinha'] }, // desfaz "iniciar preparo"
+};
+
+export async function atualizarStatusPedido(id, novoStatus, usuario) {
+  const regra = TRANSICOES[novoStatus];
+  if (!regra) throw new ErroApi(400, 'Situação de pedido inválida');
+
+  const pedido = await Pedido.findByPk(id, {
+    include: [{ model: Conta, as: 'conta', include: [{ model: Mesa, as: 'mesa' }] }],
+  });
+  if (!pedido) throw new ErroApi(404, 'Pedido não encontrado');
+
+  if (usuario.perfil !== 'gerente' && !regra.perfis.includes(usuario.perfil)) {
+    throw new ErroApi(403, 'Seu perfil não pode fazer esta mudança no pedido');
+  }
+  if (!regra.de.includes(pedido.status)) {
+    throw new ErroApi(409, `Não é possível mudar um pedido de "${pedido.status}" para "${novoStatus}"`);
+  }
+
+  // Registra o horário de cada etapa (ou limpa, quando a etapa é desfeita)
+  const agora = new Date();
+  const mudancas = { status: novoStatus };
+  if (novoStatus === 'em_preparo') {
+    if (pedido.status === 'recebido') mudancas.iniciadoEm = agora;
+    else mudancas.prontoEm = null;
+  }
+  if (novoStatus === 'recebido') mudancas.iniciadoEm = null;
+  if (novoStatus === 'pronto') mudancas.prontoEm = agora;
+  if (novoStatus === 'entregue') mudancas.entregueEm = agora;
+  await pedido.update(mudancas);
+
+  emitirAtualizacao('pedido:atualizado', resumoPedido(pedido));
+  if (novoStatus === 'pronto') {
+    notificarUsuario(pedido.garcomId, `Pedido #${pedido.id} da mesa ${pedido.conta.mesa.numero} está pronto!`, {
+      tipo: 'pedido-pronto',
+      contaId: pedido.contaId,
+    });
+  }
+
   return buscarPedido(pedido.id);
 }
 
@@ -112,5 +178,6 @@ export async function cancelarPedido(id, motivo, usuario) {
     await recalcularConta(pedido.contaId, transaction);
   });
 
+  emitirAtualizacao('pedido:atualizado', resumoPedido(pedido));
   return buscarPedido(pedido.id);
 }

@@ -4,6 +4,7 @@ import { config } from './config/env.js';
 import { sequelize } from './database/conexao.js';
 import { Usuario } from './models/index.js';
 import { popularBanco } from './database/seed.js';
+import { iniciarSocket } from './socket/index.js';
 
 async function iniciar() {
   // Cria as tabelas que ainda não existem
@@ -15,7 +16,9 @@ async function iniciar() {
     await popularBanco();
   }
 
+  // O mesmo servidor atende a API (Express) e o tempo real (Socket.IO)
   const servidor = http.createServer(app);
+  iniciarSocket(servidor);
 
   servidor.listen(config.porta, () => {
     console.log(`API rodando em http://localhost:${config.porta}`);

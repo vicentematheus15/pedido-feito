@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router';
 import { LogOut, UtensilsCrossed } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { PERFIS, menuDoPerfil } from '../utils/perfis.js';
+import { IndicadorAoVivo, NotificacoesAoVivo } from './NotificacoesAoVivo.jsx';
 
 function ItensMenu({ itens }) {
   return itens.map((item, i) =>
@@ -49,6 +50,7 @@ export function Layout() {
           )}
 
           <div className="ml-auto flex items-center gap-3">
+            <IndicadorAoVivo />
             <div className="text-right leading-tight">
               <p className="text-sm font-medium text-stone-800">{usuario.nome}</p>
               <p className="text-xs text-stone-500">{PERFIS[usuario.perfil].nome}</p>
@@ -74,6 +76,8 @@ export function Layout() {
       <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 md:p-6">
         <Outlet />
       </main>
+
+      <NotificacoesAoVivo />
     </div>
   );
 }

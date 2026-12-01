@@ -1,6 +1,7 @@
 // Regras de negócio da CONTA da mesa
 import { Conta, Mesa, Pedido, ItemPedido, Usuario } from '../models/index.js';
 import { ErroApi } from '../utils/ErroApi.js';
+import { emitirAtualizacao } from '../socket/index.js';
 
 // Contas que mantêm a mesa ocupada
 export const STATUS_CONTA_EM_ANDAMENTO = ['aberta', 'aguardando_pagamento'];
@@ -56,5 +57,9 @@ export async function abrirConta({ mesaId, nomeCliente }, usuario) {
   if (contaExistente) throw new ErroApi(409, `A mesa ${mesa.numero} já está ocupada`);
 
   const conta = await Conta.create({ mesaId: mesa.id, nomeCliente: nome.slice(0, 80), garcomId: usuario.id });
+  emitirAtualizacao('conta:atualizada', resumoConta(conta));
   return buscarConta(conta.id);
 }
+
+// Dados mínimos enviados nos eventos de tempo real
+export const resumoConta = (conta) => ({ id: conta.id, mesaId: conta.mesaId, status: conta.status });

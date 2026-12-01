@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { ArrowLeft, Ban, ClipboardList, Plus } from 'lucide-react';
+import { ArrowLeft, Ban, ClipboardList, HandPlatter, Plus } from 'lucide-react';
+import { api } from '../../services/api.js';
 import { useDados } from '../../hooks/useDados.js';
+import { useAoVivo } from '../../hooks/useAoVivo.js';
 import { useAuth } from '../../contexts/AuthContext.jsx';
+import { useAviso } from '../../contexts/AvisoContext.jsx';
 import { Botao, Cartao, Carregando, EstadoVazio, Etiqueta } from '../../components/ui.jsx';
 import { CartaoPedido } from '../../components/CartaoPedido.jsx';
 import { ModalCancelarPedido } from '../../components/ModalCancelarPedido.jsx';
@@ -14,8 +17,28 @@ export default function ContaMesa() {
   const { id } = useParams();
   const navegar = useNavigate();
   const { usuario } = useAuth();
+  const aviso = useAviso();
   const { dados: conta, carregando, erro, recarregar } = useDados(`/contas/${id}`);
   const [pedidoParaCancelar, setPedidoParaCancelar] = useState(null);
+  const [processando, setProcessando] = useState(null);
+
+  // Atualiza a tela quando um pedido desta conta muda (ex.: a cozinha marcou como pronto)
+  useAoVivo(['pedido:criado', 'pedido:atualizado', 'conta:atualizada'], (evento, dados) => {
+    const daConta = evento === 'conta:atualizada' ? dados?.id : dados?.contaId;
+    if (evento === 'connect' || String(daConta) === String(id)) recarregar();
+  });
+
+  async function marcarEntregue(pedido) {
+    setProcessando(pedido.id);
+    try {
+      await api.patch(`/pedidos/${pedido.id}/status`, { status: 'entregue' });
+      await recarregar();
+    } catch (falha) {
+      aviso.erro(falha.message);
+    } finally {
+      setProcessando(null);
+    }
+  }
 
   if (carregando) return <Carregando />;
   if (erro) return <EstadoVazio icone={ClipboardList} titulo="Não foi possível abrir a conta" descricao={erro} />;
@@ -72,11 +95,24 @@ export default function ContaMesa() {
               key={pedido.id}
               pedido={pedido}
               acoes={
-                podeCancelar(pedido) && (
-                  <Botao variante="fantasma" tamanho="sm" icone={Ban} onClick={() => setPedidoParaCancelar(pedido)}>
-                    Cancelar
-                  </Botao>
-                )
+                <>
+                  {podeCancelar(pedido) && (
+                    <Botao variante="fantasma" tamanho="sm" icone={Ban} onClick={() => setPedidoParaCancelar(pedido)}>
+                      Cancelar
+                    </Botao>
+                  )}
+                  {pedido.status === 'pronto' && (
+                    <Botao
+                      variante="sucesso"
+                      tamanho="sm"
+                      icone={HandPlatter}
+                      carregando={processando === pedido.id}
+                      onClick={() => marcarEntregue(pedido)}
+                    >
+                      Marcar entregue
+                    </Botao>
+                  )}
+                </>
               }
             />
           ))}

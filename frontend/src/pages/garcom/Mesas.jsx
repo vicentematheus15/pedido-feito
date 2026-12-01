@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router';
 import { BellRing, ChefHat, Armchair } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { useDados } from '../../hooks/useDados.js';
+import { useAoVivo } from '../../hooks/useAoVivo.js';
+import { useAgora } from '../../hooks/useAgora.js';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useAviso } from '../../contexts/AvisoContext.jsx';
 import { Botao, Campo, Carregando, EstadoVazio, Modal, TituloPagina } from '../../components/ui.jsx';
@@ -69,8 +71,12 @@ export default function Mesas() {
   const { usuario } = useAuth();
   const aviso = useAviso();
   const navegar = useNavigate();
-  const { dados: mesas, carregando, erro } = useDados('/mesas');
+  const { dados: mesas, carregando, erro, recarregar } = useDados('/mesas');
   const [filtro, setFiltro] = useState('todas');
+  useAgora(60000); // atualiza o "tempo de mesa" a cada minuto
+
+  // Qualquer mudança em pedidos ou contas atualiza o mapa de mesas
+  useAoVivo(['pedido:criado', 'pedido:atualizado', 'conta:atualizada'], () => recarregar());
   const [mesaParaAbrir, setMesaParaAbrir] = useState(null);
   const [nomeCliente, setNomeCliente] = useState('');
   const [abrindo, setAbrindo] = useState(false);

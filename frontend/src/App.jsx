@@ -9,6 +9,7 @@ import EmBreve from './pages/EmBreve.jsx';
 import Mesas from './pages/garcom/Mesas.jsx';
 import ContaMesa from './pages/garcom/ContaMesa.jsx';
 import NovoPedido from './pages/garcom/NovoPedido.jsx';
+import PainelCozinha from './pages/cozinha/PainelCozinha.jsx';
 
 // Atalho para proteger uma tela por perfil
 const Protegida = ({ perfis, children }) => <RotaProtegida perfis={perfis}>{children}</RotaProtegida>;
@@ -36,7 +37,7 @@ export default function App() {
             <Route path="garcom/conta/:id/novo-pedido" element={<Protegida perfis={['garcom']}><NovoPedido /></Protegida>} />
 
             {/* Cozinha */}
-            <Route path="cozinha" element={<Protegida perfis={['cozinha']}><EmBreve titulo="Cozinha" /></Protegida>} />
+            <Route path="cozinha" element={<Protegida perfis={['cozinha']}><PainelCozinha /></Protegida>} />
 
             {/* Caixa */}
             <Route path="caixa" element={<Protegida perfis={['caixa']}><EmBreve titulo="Caixa" /></Protegida>} />

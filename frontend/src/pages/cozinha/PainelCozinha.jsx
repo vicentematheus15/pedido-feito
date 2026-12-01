@@ -11,7 +11,7 @@ import { liberarAudio, tocarAlerta } from '../../utils/som.js';
 
 // Depois deste tempo (desde que o pedido chegou) o cartão fica vermelho
 const LIMITE_ATRASO_MINUTOS = 15;
-const CHAVE_SOM = 'sa-foods:som-cozinha';
+const CHAVE_SOM = 'pedido-feito:som-cozinha';
 
 const COLUNAS = [
   { status: 'recebido', titulo: 'Recebidos', cor: 'bg-sky-500', vazio: 'Nenhum pedido novo' },

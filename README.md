@@ -1,4 +1,4 @@
-# SA Foods — Sistema de Pedidos para Restaurante
+# Pedido Feito — Sistema de Pedidos para Restaurante
 
 Sistema web para restaurantes. O **garçom** lança os pedidos pelo celular, a **cozinha**
 acompanha e atualiza o preparo em tempo real, o **caixa** fecha a conta da mesa e a
@@ -232,7 +232,7 @@ A conexão exige o token de login. Eventos enviados pelo servidor:
 
 ## Documentação
 
-- [docs/Relatorio-Tecnico-SA-Foods.docx](docs/Relatorio-Tecnico-SA-Foods.docx): relatório técnico (Word)
+- [docs/Relatorio-Tecnico-Pedido-Feito.docx](docs/Relatorio-Tecnico-Pedido-Feito.docx): relatório técnico (Word)
 - [docs/HISTORICO.md](docs/HISTORICO.md): decisões do projeto, etapas, commits e envio ao GitHub
 - [docs/CONTEXTO_CLAUDE.md](docs/CONTEXTO_CLAUDE.md): resumo do projeto para usar com um assistente de IA
 - Diagramas ([docs/diagramas](docs/diagramas)), com fontes em Mermaid (`.mmd`) e imagens (`.png`):

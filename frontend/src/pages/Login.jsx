@@ -45,7 +45,7 @@ export default function Login() {
             <UtensilsCrossed size={32} />
           </span>
           <div>
-            <h1 className="text-2xl font-bold text-stone-900">SA Foods</h1>
+            <h1 className="text-2xl font-bold text-stone-900">Pedido Feito</h1>
             <p className="text-sm text-stone-500">Sistema de pedidos</p>
           </div>
         </div>

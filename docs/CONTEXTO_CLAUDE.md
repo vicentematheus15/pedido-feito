@@ -13,14 +13,14 @@ Anexe este arquivo na conversa e cole a mensagem abaixo como primeira mensagem.
 ---
 
 ## Projeto
-**SA Foods**: sistema web de pedidos para restaurante, com quatro perfis: garçom
+**Pedido Feito**: sistema web de pedidos para restaurante, com quatro perfis: garçom
 (celular), cozinha, caixa e gerência. Backend em Node.js + Express + Sequelize + SQLite,
 frontend em React + Vite + Tailwind, tempo real com Socket.IO. Feito sem a parte IoT
 do enunciado (ESP32, impressora e MQTT).
 
 ## Situação do repositório
-- A pasta do projeto veio em um zip **com a pasta oculta `.git`**: 9 commits já feitos,
-  autor `vicentematheus15`, branch `main`, **sem remote configurado**.
+- A pasta `pedido-feito` veio em um zip **com a pasta oculta `.git`**: 10 commits já
+  feitos, autor `vicentematheus15`, branch `main`, **sem remote configurado**.
 - Ficaram fora do zip, de propósito: `node_modules`, `backend/.env`, o banco
   (`backend/database.sqlite`) e `frontend/dist`.
 
@@ -34,15 +34,17 @@ do enunciado (ESP32, impressora e MQTT).
 7. `feat: relatórios e painel da gerência`
 8. `chore: modo apresentação em porta única e README completo`
 9. `docs: diagramas, relatório técnico, telas e histórico do projeto`
+10. `chore: renomeia o sistema para Pedido Feito` (o nome provisório era "SA Foods")
 
 A lista de arquivos de cada commit está em `docs/HISTORICO.md`, seção 4.
 
 ## Enviar para o GitHub
-1. Criar um repositório **vazio** no GitHub (sem README, .gitignore ou licença).
-2. Na pasta do projeto:
+1. Criar no GitHub um repositório **vazio** chamado `pedido-feito` (sem README,
+   .gitignore ou licença).
+2. Na pasta `pedido-feito` (trocar `SEU_USUARIO` pelo usuário do GitHub):
    ```bash
-   git log --oneline     # conferir os 9 commits
-   git remote add origin https://github.com/USUARIO/REPOSITORIO.git
+   git log --oneline     # conferir os 10 commits
+   git remote add origin https://github.com/SEU_USUARIO/pedido-feito.git
    git push -u origin main
    ```
 3. O login no GitHub abre no navegador. Alternativas: `gh auth login` ou
@@ -69,5 +71,5 @@ ou `npm rebuild sqlite3`.
 ## Onde está cada coisa
 - `README.md`: instalação, scripts, rotas da API e solução de problemas
 - `docs/HISTORICO.md`: decisões, etapas, arquivos por commit e envio ao GitHub
-- `docs/Relatorio-Tecnico-SA-Foods.docx`: relatório (campos em amarelo a preencher)
+- `docs/Relatorio-Tecnico-Pedido-Feito.docx`: relatório (campos em amarelo a preencher)
 - `docs/diagramas/`: arquitetura, fluxograma, banco de dados e estados (`.mmd` e `.png`)

@@ -1,4 +1,4 @@
-# Histórico do projeto — SA Foods
+# Histórico do projeto — Pedido Feito
 
 Registro das decisões tomadas antes e durante o desenvolvimento, das etapas,
 do conteúdo de cada commit e de como enviar o repositório para o GitHub.
@@ -75,6 +75,12 @@ Mesa:   Livre / Ocupada / Aguardando pagamento          (calculado pela conta)
 | Mensagens de commit | Em português, com prefixo (`feat:`, `docs:`, `chore:`) |
 | Relatório técnico | Word (.docx) editável, convertido para PDF pelo autor |
 
+### Nome do sistema
+| Decisão | Escolha |
+|---|---|
+| Nome | **Pedido Feito**. Trocadilho com "prato feito" que descreve o que o sistema faz. Durante o desenvolvimento, o nome provisório era "SA Foods" |
+| Repositório no GitHub | `pedido-feito` |
+
 ---
 
 ## 3. Etapas de desenvolvimento
@@ -88,6 +94,7 @@ Mesa:   Livre / Ocupada / Aguardando pagamento          (calculado pela conta)
 7. **Gerência: relatórios**: indicadores, filtros, gráfico e CSV
 8. **Acabamento**: modo apresentação (porta única) e README completo
 9. **Entregáveis**: diagramas, relatório técnico, telas e este histórico
+10. **Nome definitivo**: troca do nome provisório "SA Foods" por "Pedido Feito"
 
 ---
 
@@ -108,6 +115,7 @@ os commits manualmente (ver seção 6).
 | 7 | `feat: relatórios e painel da gerência` | A: `backend/src/routes/relatorios.routes.js`, `backend/src/services/relatorioService.js`, `frontend/src/pages/gerencia/Painel.jsx`, `Pedidos.jsx`, `frontend/src/utils/periodo.js` · M: `backend/src/routes/index.js`, `frontend/package.json`, `frontend/src/App.jsx`, `frontend/src/components/Layout.jsx`, `package-lock.json` |
 | 8 | `chore: modo apresentação em porta única e README completo` | M: `README.md`, `backend/src/app.js`, `backend/src/server.js`, `package.json` |
 | 9 | `docs: diagramas, relatório técnico, telas e histórico do projeto` | A: `docs/CONTEXTO_CLAUDE.md`, `docs/Relatorio-Tecnico-SA-Foods.docx`, `docs/diagramas/*.mmd` e `*.png` (arquitetura, fluxograma, banco de dados, estados), `docs/telas/*.jpg` (9 telas) · M: `docs/HISTORICO.md`, `README.md` |
+| 10 | `chore: renomeia o sistema para Pedido Feito` | Renomeado: `docs/Relatorio-Tecnico-SA-Foods.docx` → `docs/Relatorio-Tecnico-Pedido-Feito.docx` (regerado) · M: `package.json`, `package-lock.json`, `backend/package.json`, `backend/src/config/env.js`, `frontend/package.json`, `frontend/index.html`, `frontend/src/components/Layout.jsx`, `frontend/src/pages/Login.jsx`, `frontend/src/pages/cozinha/PainelCozinha.jsx`, `frontend/src/services/api.js`, `docs/telas/*.jpg`, `docs/HISTORICO.md`, `docs/CONTEXTO_CLAUDE.md`, `README.md` |
 
 ---
 
@@ -138,7 +146,7 @@ Problemas encontrados e ajustes feitos durante as etapas:
 ### Observações
 - `frontend/src/pages/EmBreve.jsx` era a tela provisória "Em construção" das etapas
   iniciais e não é mais usada. Pode ser apagada.
-- O relatório (`docs/Relatorio-Tecnico-SA-Foods.docx`) tem campos destacados em
+- O relatório (`docs/Relatorio-Tecnico-Pedido-Feito.docx`) tem campos destacados em
   amarelo para preencher: instituição, curso, nome, professor, cidade e responsabilidades.
 
 ---
@@ -149,12 +157,14 @@ O zip contém a pasta do projeto **com a pasta oculta `.git`**, ou seja, todos o
 commits acima já estão feitos. Ficam de fora (de propósito): `node_modules`,
 `backend/.env`, o banco SQLite e `frontend/dist`.
 
-1. Descompacte o zip. No Windows a pasta `.git` fica oculta, mas está lá.
-2. Crie um repositório **vazio** no GitHub (sem README, sem .gitignore e sem licença).
-3. Na pasta do projeto:
+1. Descompacte o zip (`pedido-feito.zip`). Ele cria a pasta `pedido-feito`. No
+   Windows a pasta `.git` fica oculta, mas está lá.
+2. Crie no GitHub um repositório **vazio** chamado `pedido-feito` (sem README, sem
+   .gitignore e sem licença).
+3. Na pasta `pedido-feito` (troque `SEU_USUARIO` pelo seu usuário do GitHub):
    ```bash
-   git log --oneline          # deve mostrar os 9 commits
-   git remote add origin https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+   git log --oneline          # deve mostrar os 10 commits
+   git remote add origin https://github.com/SEU_USUARIO/pedido-feito.git
    git push -u origin main
    ```
 4. Na primeira vez, o Git pede login no GitHub (abre o navegador). Outras opções:

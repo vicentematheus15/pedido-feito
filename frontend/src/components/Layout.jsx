@@ -42,7 +42,7 @@ export function Layout() {
             <span className="rounded-lg bg-orange-600 p-1.5 text-white">
               <UtensilsCrossed size={16} />
             </span>
-            <span className="hidden sm:inline">SA Foods</span>
+            <span className="hidden sm:inline">Pedido Feito</span>
           </Link>
 
           {mostrarMenu && (

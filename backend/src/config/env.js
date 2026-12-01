@@ -17,7 +17,7 @@ if (!process.env.JWT_SECRET) {
 
 export const config = {
   porta: Number(process.env.PORT) || 3001,
-  jwtSegredo: process.env.JWT_SECRET || 'chave-de-desenvolvimento-sa-foods',
+  jwtSegredo: process.env.JWT_SECRET || 'chave-de-desenvolvimento-pedido-feito',
   jwtExpiracao: process.env.JWT_EXPIRES_IN || '12h',
   arquivoBanco: path.resolve(raizBackend, process.env.DB_STORAGE || 'database.sqlite'),
   raizBackend,

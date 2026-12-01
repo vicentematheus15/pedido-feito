@@ -3,7 +3,7 @@
 // - converte a resposta de JSON;
 // - transforma respostas de erro em exceções com a mensagem da API.
 
-const CHAVE_TOKEN = 'sa-foods:token';
+const CHAVE_TOKEN = 'pedido-feito:token';
 
 export const tokenSalvo = {
   ler: () => localStorage.getItem(CHAVE_TOKEN),

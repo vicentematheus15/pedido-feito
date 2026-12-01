@@ -144,6 +144,29 @@ export function TituloPagina({ titulo, subtitulo, children }) {
   );
 }
 
+// Janela de confirmação simples ("Tem certeza?")
+export function ModalConfirmacao({ aberto, titulo, children, textoConfirmar = 'Confirmar', variante = 'primario', icone, carregando, aoConfirmar, aoFechar }) {
+  return (
+    <Modal
+      aberto={aberto}
+      titulo={titulo}
+      aoFechar={aoFechar}
+      rodape={
+        <>
+          <Botao variante="secundario" onClick={aoFechar}>
+            Voltar
+          </Botao>
+          <Botao variante={variante} icone={icone} carregando={carregando} onClick={aoConfirmar}>
+            {textoConfirmar}
+          </Botao>
+        </>
+      }
+    >
+      <div className="text-stone-700">{children}</div>
+    </Modal>
+  );
+}
+
 export function Modal({ aberto, titulo, aoFechar, children, rodape, largura = 'max-w-md' }) {
   // Fecha com a tecla Esc
   useEffect(() => {

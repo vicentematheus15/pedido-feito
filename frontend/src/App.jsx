@@ -10,6 +10,8 @@ import Mesas from './pages/garcom/Mesas.jsx';
 import ContaMesa from './pages/garcom/ContaMesa.jsx';
 import NovoPedido from './pages/garcom/NovoPedido.jsx';
 import PainelCozinha from './pages/cozinha/PainelCozinha.jsx';
+import ContasCaixa from './pages/caixa/ContasCaixa.jsx';
+import FechamentoConta from './pages/caixa/FechamentoConta.jsx';
 
 // Atalho para proteger uma tela por perfil
 const Protegida = ({ perfis, children }) => <RotaProtegida perfis={perfis}>{children}</RotaProtegida>;
@@ -40,7 +42,8 @@ export default function App() {
             <Route path="cozinha" element={<Protegida perfis={['cozinha']}><PainelCozinha /></Protegida>} />
 
             {/* Caixa */}
-            <Route path="caixa" element={<Protegida perfis={['caixa']}><EmBreve titulo="Caixa" /></Protegida>} />
+            <Route path="caixa" element={<Protegida perfis={['caixa']}><ContasCaixa /></Protegida>} />
+            <Route path="caixa/conta/:id" element={<Protegida perfis={['caixa']}><FechamentoConta /></Protegida>} />
 
             {/* Gerência */}
             <Route path="gerencia" element={<Protegida perfis={['gerente']}><EmBreve titulo="Painel" /></Protegida>} />

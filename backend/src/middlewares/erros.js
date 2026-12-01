@@ -8,6 +8,7 @@ export function rotaNaoEncontrada(req, res) {
 
 // Tratador central de erros: toda exceção lançada nas rotas chega aqui
 // (no Express 5, erros em funções async são encaminhados automaticamente).
+// Os 4 parâmetros são obrigatórios para o Express reconhecer como tratador de erros.
 // eslint-disable-next-line no-unused-vars
 export function tratarErros(erro, req, res, next) {
   if (erro instanceof ErroApi) {

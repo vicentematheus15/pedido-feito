@@ -1,25 +1,46 @@
-import { useEffect, useState } from 'react';
-import { UtensilsCrossed } from 'lucide-react';
+import { Route, Routes } from 'react-router';
+import { AuthProvider } from './contexts/AuthContext.jsx';
+import { RedirecionarInicio, RotaProtegida } from './components/RotaProtegida.jsx';
+import { Layout } from './components/Layout.jsx';
+import Login from './pages/Login.jsx';
+import NaoEncontrada from './pages/NaoEncontrada.jsx';
+import EmBreve from './pages/EmBreve.jsx';
 
-// Tela provisória: confirma que o frontend se comunica com a API.
+// Mapa de telas do sistema e quais perfis podem acessar cada uma
 export default function App() {
-  const [situacao, setSituacao] = useState('verificando...');
-
-  useEffect(() => {
-    fetch('/api/saude')
-      .then((resposta) => resposta.json())
-      .then(() => setSituacao('API conectada'))
-      .catch(() => setSituacao('API fora do ar'));
-  }, []);
-
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
-      <div className="rounded-2xl bg-orange-600 p-4 text-white">
-        <UtensilsCrossed size={40} />
-      </div>
-      <h1 className="text-3xl font-bold">SA Foods</h1>
-      <p className="text-stone-500">Sistema de pedidos em construção</p>
-      <span className="rounded-full bg-white px-4 py-1 text-sm shadow">{situacao}</span>
-    </main>
+    <AuthProvider>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+
+        <Route
+          element={
+            <RotaProtegida>
+              <Layout />
+            </RotaProtegida>
+          }
+        >
+          <Route index element={<RedirecionarInicio />} />
+
+          {/* Garçom */}
+          <Route path="garcom" element={<RotaProtegida perfis={['garcom']}><EmBreve titulo="Mesas" /></RotaProtegida>} />
+
+          {/* Cozinha */}
+          <Route path="cozinha" element={<RotaProtegida perfis={['cozinha']}><EmBreve titulo="Cozinha" /></RotaProtegida>} />
+
+          {/* Caixa */}
+          <Route path="caixa" element={<RotaProtegida perfis={['caixa']}><EmBreve titulo="Caixa" /></RotaProtegida>} />
+
+          {/* Gerência */}
+          <Route path="gerencia" element={<RotaProtegida perfis={['gerente']}><EmBreve titulo="Painel" /></RotaProtegida>} />
+          <Route path="gerencia/pedidos" element={<RotaProtegida perfis={['gerente']}><EmBreve titulo="Pedidos" /></RotaProtegida>} />
+          <Route path="gerencia/cardapio" element={<RotaProtegida perfis={['gerente']}><EmBreve titulo="Cardápio" /></RotaProtegida>} />
+          <Route path="gerencia/mesas" element={<RotaProtegida perfis={['gerente']}><EmBreve titulo="Mesas" /></RotaProtegida>} />
+          <Route path="gerencia/usuarios" element={<RotaProtegida perfis={['gerente']}><EmBreve titulo="Usuários" /></RotaProtegida>} />
+        </Route>
+
+        <Route path="*" element={<NaoEncontrada />} />
+      </Routes>
+    </AuthProvider>
   );
 }

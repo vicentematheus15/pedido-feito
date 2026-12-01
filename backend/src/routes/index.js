@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { rotasAuth } from './auth.routes.js';
 
 export const rotas = Router();
 
@@ -6,3 +7,5 @@ export const rotas = Router();
 rotas.get('/saude', (req, res) => {
   res.json({ status: 'ok', horario: new Date().toISOString() });
 });
+
+rotas.use('/auth', rotasAuth);

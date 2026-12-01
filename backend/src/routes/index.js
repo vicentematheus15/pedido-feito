@@ -6,6 +6,7 @@ import { rotasCardapio } from './cardapio.routes.js';
 import { rotasContas } from './contas.routes.js';
 import { rotasPedidos } from './pedidos.routes.js';
 import { rotasUsuarios } from './usuarios.routes.js';
+import { rotasRelatorios } from './relatorios.routes.js';
 
 export const rotas = Router();
 
@@ -23,4 +24,5 @@ rotas.use('/mesas', rotasMesas);
 rotas.use('/contas', rotasContas);
 rotas.use('/pedidos', rotasPedidos);
 rotas.use('/usuarios', permitir(), rotasUsuarios); // permitir() sem perfis = só gerente
+rotas.use('/relatorios', permitir(), rotasRelatorios);
 rotas.use('/', rotasCardapio);

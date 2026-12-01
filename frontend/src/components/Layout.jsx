@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
+import { Carregando } from './ui.jsx';
 import { LogOut, UtensilsCrossed } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { PERFIS, menuDoPerfil } from '../utils/perfis.js';
@@ -74,7 +76,10 @@ export function Layout() {
       </header>
 
       <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 md:p-6">
-        <Outlet />
+        {/* Suspense mostra "Carregando..." enquanto uma tela carregada sob demanda é baixada */}
+        <Suspense fallback={<Carregando />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <NotificacoesAoVivo />

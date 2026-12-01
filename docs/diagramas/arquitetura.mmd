@@ -1,0 +1,16 @@
+flowchart TB
+  subgraph Navegadores["Navegadores — Frontend React"]
+    direction LR
+    G["Garçom<br/>celular / tablet"] ~~~ C["Cozinha<br/>monitor / tablet"] ~~~ X["Caixa<br/>computador"] ~~~ M["Gerência<br/>computador"]
+  end
+
+  subgraph Servidor["Servidor Node.js — Backend"]
+    direction LR
+    E["Express<br/>API REST /api"] --> A["JWT e<br/>perfis"] --> R["Regras de<br/>negócio"] --> O["Sequelize<br/>ORM"]
+    R --> S["Socket.IO<br/>tempo real"]
+  end
+
+  DB[("SQLite<br/>database.sqlite")]
+
+  Navegadores <-->|"HTTP + JSON (requisições)<br/>WebSocket (eventos ao vivo)"| Servidor
+  Servidor --> DB

@@ -1,0 +1,74 @@
+erDiagram
+  direction LR
+  CATEGORIAS ||--o{ PRODUTOS : agrupa
+  MESAS ||--o{ CONTAS : recebe
+  USUARIOS ||--o{ CONTAS : "abre / fecha"
+  CONTAS ||--o{ PEDIDOS : "reúne"
+  USUARIOS ||--o{ PEDIDOS : "lança / cancela"
+  PEDIDOS ||--|{ ITENS_PEDIDO : contém
+  PRODUTOS |o--o{ ITENS_PEDIDO : "origem"
+
+  USUARIOS {
+    int id PK
+    string nome
+    string login UK
+    string senhaHash
+    enum perfil
+    bool ativo
+  }
+  MESAS {
+    int id PK
+    int numero UK
+    bool ativa
+  }
+  CATEGORIAS {
+    int id PK
+    string nome UK
+    int ordem
+  }
+  PRODUTOS {
+    int id PK
+    int categoriaId FK
+    string nome
+    string descricao
+    int preco
+    bool disponivel
+  }
+  CONTAS {
+    int id PK
+    int mesaId FK
+    int garcomId FK
+    int caixaId FK
+    string nomeCliente
+    enum status
+    int subtotal
+    int taxaServico
+    int total
+    enum formaPagamento
+    int valorRecebido
+    int troco
+    date solicitadaEm
+    date fechadaEm
+  }
+  PEDIDOS {
+    int id PK
+    int contaId FK
+    int garcomId FK
+    int canceladoPorId FK
+    enum status
+    int total
+    string motivoCancelamento
+    date iniciadoEm
+    date prontoEm
+    date entregueEm
+  }
+  ITENS_PEDIDO {
+    int id PK
+    int pedidoId FK
+    int produtoId FK
+    string nomeProduto
+    int precoUnitario
+    int quantidade
+    string observacao
+    int subtotal
+  }

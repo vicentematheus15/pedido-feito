@@ -1,0 +1,27 @@
+stateDiagram-v2
+  state "Etapas do pedido" as Pedido {
+    direction LR
+    [*] --> Recebido: garçom envia
+    Recebido --> EmPreparo: cozinha inicia
+    EmPreparo --> Pronto: cozinha finaliza
+    Pronto --> Entregue: garçom entrega
+    Entregue --> [*]
+    Recebido --> Cancelado: garçom ou gerente
+    EmPreparo --> Cancelado: só gerente
+    Pronto --> Cancelado: só gerente
+  }
+
+  state "Etapas da conta da mesa" as Conta {
+    direction LR
+    [*] --> Aberta: garçom abre
+    Aberta --> AguardandoPagamento: pede a conta
+    AguardandoPagamento --> Aberta: reabrir
+    AguardandoPagamento --> Paga: caixa recebe
+    Paga --> [*]
+    Aberta --> Cancelada: sem consumo
+  }
+
+  Pedido --> Conta: os pedidos entregues formam a conta
+
+  EmPreparo: Em preparo
+  AguardandoPagamento: Aguardando pagamento

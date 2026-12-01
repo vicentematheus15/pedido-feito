@@ -19,6 +19,18 @@ acompanha e atualiza o preparo em tempo real, o **caixa** fecha a conta da mesa 
 | **Caixa** | Recebe as contas que o garçom enviou · consumo da mesa somado · taxa de serviço de 10% opcional · divisão por pessoas (informativa) · dinheiro com troco, crédito, débito ou Pix · pode devolver a conta ao garçom · pagamentos do dia |
 | **Gerente** | Acessa todas as telas · painel com faturamento, ticket médio, vendas por hora, itens mais vendidos, vendas por garçom e por forma de pagamento · histórico de pedidos com filtros (período, mesa, garçom, status, pagamento, valor) e exportação CSV · cadastro de cardápio, mesas e usuários · cancela qualquer pedido informando o motivo |
 
+## Telas
+
+| Garçom (celular) | Cozinha |
+|---|---|
+| <img src="docs/telas/02-garcom-mesas.jpg" width="260" alt="Mapa de mesas do garçom"> | <img src="docs/telas/05-cozinha.jpg" width="520" alt="Painel da cozinha"> |
+
+| Caixa | Gerência |
+|---|---|
+| <img src="docs/telas/06-caixa-fechamento.jpg" width="420" alt="Fechamento de conta"> | <img src="docs/telas/07-gerencia-painel.jpg" width="420" alt="Painel da gerência"> |
+
+Mais telas em [docs/telas](docs/telas).
+
 ## Tecnologias
 
 - **Backend:** Node.js, Express 5, Sequelize (ORM), SQLite, Socket.IO, JWT, bcrypt
@@ -220,4 +232,20 @@ A conexão exige o token de login. Eventos enviados pelo servidor:
 
 ## Documentação
 
-- [docs/HISTORICO.md](docs/HISTORICO.md) — decisões do projeto, etapas e commits
+- [docs/Relatorio-Tecnico-SA-Foods.docx](docs/Relatorio-Tecnico-SA-Foods.docx): relatório técnico (Word)
+- [docs/HISTORICO.md](docs/HISTORICO.md): decisões do projeto, etapas, commits e envio ao GitHub
+- [docs/CONTEXTO_CLAUDE.md](docs/CONTEXTO_CLAUDE.md): resumo do projeto para usar com um assistente de IA
+- Diagramas ([docs/diagramas](docs/diagramas)), com fontes em Mermaid (`.mmd`) e imagens (`.png`):
+
+```mermaid
+flowchart LR
+  N["Navegadores<br/>garçom · cozinha · caixa · gerência"] <-->|"HTTP + WebSocket"| S["Node.js<br/>Express + Socket.IO"]
+  S --> B[("SQLite")]
+```
+
+| Diagrama | Arquivo |
+|---|---|
+| Arquitetura | [arquitetura.png](docs/diagramas/arquitetura.png) |
+| Fluxograma de funcionamento | [fluxograma.png](docs/diagramas/fluxograma.png) |
+| Banco de dados (ER) | [banco-de-dados.png](docs/diagramas/banco-de-dados.png) |
+| Etapas do pedido e da conta | [estados.png](docs/diagramas/estados.png) |

@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph F1["1 · Abertura da mesa e pedido"]
+    direction LR
+    A([Início]) --> B["Garçom escolhe a mesa<br/>e informa o nome do cliente"]
+    B --> C["Garçom lança o pedido:<br/>itens, quantidades e observações"]
+    VA((A)) --> C
+  end
+
+  subgraph F2["2 · Preparo e entrega"]
+    direction LR
+    D[["Cozinha recebe na hora<br/>com alerta sonoro"]] --> E["Cozinha prepara<br/>e marca como pronto"]
+    E --> F[["Garçom recebe o aviso,<br/>leva e marca entregue"]]
+    F --> G{"Cliente quer<br/>pedir mais?"}
+    G -- Sim --> VB((A))
+    G -- Não --> H["Garçom pede<br/>a conta"]
+  end
+
+  subgraph F3["3 · Fechamento da conta"]
+    direction LR
+    I[["Caixa recebe a conta<br/>(consumo, taxa e divisão)"]] --> J{"Forma de<br/>pagamento"}
+    J -- Dinheiro --> K["Informa o valor recebido<br/>e o sistema calcula o troco"]
+    K --> L["Confirma o<br/>pagamento"]
+    J -- "Cartão ou Pix" --> L
+    L --> M(["Conta paga<br/>e mesa livre"])
+  end
+
+  F1 -- "pedido enviado em tempo real" --> F2
+  F2 -- "conta enviada ao caixa" --> F3

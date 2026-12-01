@@ -5,8 +5,6 @@ acompanha e atualiza o preparo em tempo real, o **caixa** fecha a conta da mesa 
 **gerência** acompanha tudo, com cadastros e relatórios.
 
 > Projeto da Atividade Prática Integradora (Sistema Comercial para Área de Foods),
-> desenvolvido **sem a parte de IoT** (ESP32, impressora térmica e app MQTT Panel).
-> As decisões do projeto estão em [docs/HISTORICO.md](docs/HISTORICO.md).
 
 ---
 
@@ -60,7 +58,7 @@ SA/
 │       ├── pages/          # telas: garcom, cozinha, caixa, gerencia
 │       ├── services/       # comunicação com a API
 │       └── utils/          # formatação, status, perfis, som
-├── docs/                   # histórico, diagramas e relatório
+├── docs/                   # diagramas e telas
 └── package.json            # scripts que rodam backend e frontend juntos
 ```
 
@@ -232,9 +230,6 @@ A conexão exige o token de login. Eventos enviados pelo servidor:
 
 ## Documentação
 
-- [docs/Relatorio-Tecnico-Pedido-Feito.docx](docs/Relatorio-Tecnico-Pedido-Feito.docx): relatório técnico (Word)
-- [docs/HISTORICO.md](docs/HISTORICO.md): decisões do projeto, etapas, commits e envio ao GitHub
-- [docs/CONTEXTO_CLAUDE.md](docs/CONTEXTO_CLAUDE.md): resumo do projeto para usar com um assistente de IA
 - Diagramas ([docs/diagramas](docs/diagramas)), com fontes em Mermaid (`.mmd`) e imagens (`.png`):
 
 ```mermaid
